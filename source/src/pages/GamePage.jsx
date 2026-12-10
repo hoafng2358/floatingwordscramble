@@ -8,7 +8,7 @@ import PlayerBoard from '../components/PlayerBoard';
 import DragGhost from '../components/DragGhost';
 import ScoreBoard from '../components/ScoreBoard';
 import { useDragAndDrop } from '../hooks/useDragAndDrop';
-import { parseSentenceToWords, cloneWordListWithFreshIds } from '../utils/sentenceParser';
+import { parseSentenceToWords, cloneWordListWithFreshIds, randomizeColors } from '../utils/sentenceParser';
 import { shuffleWords } from '../utils/shuffleWords';
 import { validateAnswer } from '../utils/answerValidator';
 import { soundFX } from '../utils/soundEffects';
@@ -94,7 +94,7 @@ export default function GamePage({
       const sentence = qList[idx];
       if (!sentence) return;
       const parsed = parseSentenceToWords(sentence);
-      const shuffled = shuffleWords(parsed);
+      const shuffled = randomizeColors(shuffleWords(parsed));
 
       if (mode === 'single') {
         setSingleFloating(cloneWordListWithFreshIds(shuffled, 'sp'));

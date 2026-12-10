@@ -36,3 +36,11 @@ export function cloneWordListWithFreshIds(wordObjects, prefix = 'p1') {
     id: `${prefix}-w-${idx}-${Math.random().toString(36).slice(2, 6)}`,
   }));
 }
+
+// Game cards get random colors (repeats allowed) so color never hints at word order
+export function randomizeColors(words) {
+  return words.map((w) => ({
+    ...w,
+    color: CARD_PALETTE[Math.floor(Math.random() * CARD_PALETTE.length)],
+  }));
+}
